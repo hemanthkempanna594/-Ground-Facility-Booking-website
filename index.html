@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenfield Commons — Community Sports Facility Booking</title>
+  <meta name="description" content="Book local football grounds, cricket pitches, badminton courts, basketball courts, and tennis courts online. Real-time slot conflict prevention with no backend required.">
+  <meta name="theme-color" content="#164234">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23164234'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2.5' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cline x1='16' y1='9' x2='16' y2='23' stroke='%23ffffff' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='2.8' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#explore" class="brand" id="brand-link" aria-label="Greenfield Commons Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="4" width="20" height="16" rx="3.5" stroke="currentColor" stroke-width="2"/>
+            <line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" stroke-width="1.75"/>
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.75"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Greenfield Commons</span>
+          <span class="brand-sub">Community Sports</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#explore" class="nav-link active" data-view="explore" id="nav-explore">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Facilities</span>
+        </a>
+        <a href="#bookings" class="nav-link" data-view="bookings" id="nav-bookings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 3V7M16 3V7M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>My Bookings</span>
+          <span class="nav-badge" id="nav-booking-badge" hidden>0</span>
+        </a>
+        <a href="#admin" class="nav-link" data-view="admin" id="nav-admin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L4 7V12C4 16.97 7.41 21.62 12 22.9C16.59 21.62 20 16.97 20 12V7L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Admin</span>
+        </a>
+      </nav>
+
+      <button type="button" class="btn btn-primary header-cta" id="header-book-cta">
+        Quick Book
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-content">
+    <!-- EXPLORE VIEW -->
+    <section class="view active" id="view-explore" aria-labelledby="hero-heading">
+      <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="hero-heading" class="hero-title">Reserve neighborhood grounds and courts without the wait.</h1>
+            <p class="hero-subtitle">Browse floodlit football turfs, rolled cricket pitches, indoor badminton halls, basketball and clay tennis courts. Check open hours live and lock in your slot with automatic conflict prevention.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="hero-browse-btn">Browse facilities</button>
+              <a href="#bookings" class="btn btn-secondary btn-lg" id="hero-bookings-btn">View my bookings</a>
+            </div>
+
+            <dl class="hero-metrics" aria-label="Facility overview">
+              <div class="metric-item">
+                <dt>Active venues</dt>
+                <dd id="metric-total-facilities">0</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Open slots today</dt>
+                <dd id="metric-open-slots">0</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Upcoming bookings</dt>
+                <dd id="metric-my-bookings">0</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-media">
+            <img src="assets/sports-hero.jpg" alt="Aerial view of Greenfield Commons community sports complex with green football turf and clay tennis courts at golden hour" class="hero-image">
+            <div class="hero-caption">
+              <div class="hero-caption-row">
+                <span class="caption-label">Community hours</span>
+                <span class="caption-value">Daily · 6:00 AM – 10:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters & Search -->
+        <div class="catalog-section" id="catalog-section">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title">Available facilities</h2>
+              <p class="section-subtitle" id="results-summary">Showing all community sports venues.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-filters-btn" hidden>
+              Clear filters
+            </button>
+          </div>
+
+          <div class="filter-panel" role="region" aria-label="Search and filter facilities">
+            <div class="filter-controls-row">
+              <div class="search-field">
+                <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                  <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <label for="search-input" class="sr-only">Search facilities</label>
+                <input type="search" id="search-input" class="control-input with-icon" placeholder="Search by name, surface, or zone..." autocomplete="off">
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-date" class="filter-label">Date</label>
+                <input type="date" id="filter-date" class="control-input control-date">
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-window" class="filter-label">Time window</label>
+                <select id="filter-window" class="control-input control-select">
+                  <option value="all">Any time</option>
+                  <option value="morning">Morning (6 AM – 12 PM)</option>
+                  <option value="afternoon">Afternoon (12 PM – 5 PM)</option>
+                  <option value="evening">Evening (5 PM – 10 PM)</option>
+                </select>
+              </div>
+
+              <label class="availability-toggle" for="filter-available-only">
+                <input type="checkbox" id="filter-available-only">
+                <span class="toggle-track" aria-hidden="true">
+                  <span class="toggle-thumb"></span>
+                </span>
+                <span class="toggle-label">Open only</span>
+              </label>
+            </div>
+
+            <div class="sport-chips" id="sport-chips" role="tablist" aria-label="Filter by sport">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="facility-grid" id="facility-grid" aria-live="polite">
+            <!-- Facility cards populated dynamically -->
+          </div>
+
+          <div class="empty-state" id="explore-empty" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M8.5 11H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>No matching facilities found</h3>
+            <p>Try widening your time window, picking another date, or clearing your search keywords.</p>
+            <button type="button" class="btn btn-secondary" id="empty-reset-btn">Reset all filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY BOOKINGS VIEW -->
+    <section class="view" id="view-bookings" aria-labelledby="bookings-heading" hidden>
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <h1 id="bookings-heading" class="page-title">My Bookings</h1>
+            <p class="page-subtitle">Manage your upcoming reservations, check slot times, or cancel anytime to release a venue.</p>
+          </div>
+          <a href="#explore" class="btn btn-primary" id="bookings-new-btn">Book a facility</a>
+        </div>
+
+        <div class="sub-tabs" role="tablist" aria-label="Booking status filter">
+          <button type="button" class="sub-tab active" role="tab" aria-selected="true" data-booking-tab="upcoming" id="tab-upcoming">
+            Upcoming <span class="tab-count" id="count-upcoming">0</span>
+          </button>
+          <button type="button" class="sub-tab" role="tab" aria-selected="false" data-booking-tab="past" id="tab-past">
+            Past <span class="tab-count" id="count-past">0</span>
+          </button>
+          <button type="button" class="sub-tab" role="tab" aria-selected="false" data-booking-tab="cancelled" id="tab-cancelled">
+            Cancelled <span class="tab-count" id="count-cancelled">0</span>
+          </button>
+        </div>
+
+        <div class="bookings-list" id="bookings-list" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="empty-state" id="bookings-empty" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 3V7M16 3V7M3 10H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 id="bookings-empty-title">No upcoming bookings yet</h3>
+          <p id="bookings-empty-text">Browse our available grounds and courts to reserve your next session.</p>
+          <a href="#explore" class="btn btn-primary">Explore facilities</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section class="view" id="view-admin" aria-labelledby="admin-heading" hidden>
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <h1 id="admin-heading" class="page-title">Facility Admin</h1>
+            <p class="page-subtitle">Add or remove sports grounds, adjust venue listings, and review all saved reservations.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="reset-demo-btn">Reset demo data</button>
+        </div>
+
+        <div class="admin-stats" aria-label="Facility management summary">
+          <div class="stat-card">
+            <span class="stat-label">Total facilities</span>
+            <strong class="stat-value" id="admin-stat-facilities">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Active reservations</span>
+            <strong class="stat-value" id="admin-stat-bookings">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Sports covered</span>
+            <strong class="stat-value" id="admin-stat-sports">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Booked revenue</span>
+            <strong class="stat-value" id="admin-stat-revenue">₹0</strong>
+          </div>
+        </div>
+
+        <div class="sub-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="sub-tab active" role="tab" aria-selected="true" data-admin-tab="facilities" id="admin-tab-facilities">
+            Manage Facilities
+          </button>
+          <button type="button" class="sub-tab" role="tab" aria-selected="false" data-admin-tab="reservations" id="admin-tab-reservations">
+            All Reservations <span class="tab-count" id="admin-count-reservations">0</span>
+          </button>
+        </div>
+
+        <!-- Admin Facilities Pane -->
+        <div class="admin-pane" id="admin-pane-facilities">
+          <div class="admin-grid">
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h2>Current venues</h2>
+                <span class="admin-card-meta" id="admin-venue-count">0 listings</span>
+              </div>
+              <div class="admin-facility-list" id="admin-facility-list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="admin-card admin-form-card">
+              <div class="admin-card-head">
+                <h2>Add new facility</h2>
+                <span class="admin-card-meta">Saved locally</span>
+              </div>
+              <form id="add-facility-form" novalidate>
+                <div class="form-row">
+                  <label for="fac-name" class="form-label">Facility name <span class="required">*</span></label>
+                  <input type="text" id="fac-name" class="control-input" placeholder="e.g., North Gate Futsal Turf" required maxlength="60">
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-row">
+                    <label for="fac-sport" class="form-label">Sport <span class="required">*</span></label>
+                    <select id="fac-sport" class="control-input control-select" required>
+                      <option value="Football">Football</option>
+                      <option value="Cricket">Cricket</option>
+                      <option value="Badminton">Badminton</option>
+                      <option value="Basketball">Basketball</option>
+                      <option value="Tennis">Tennis</option>
+                    </select>
+                  </div>
+
+                  <div class="form-row">
+                    <label for="fac-rate" class="form-label">Rate (₹ / hour) <span class="required">*</span></label>
+                    <input type="number" id="fac-rate" class="control-input" min="0" max="50000" step="50" value="500" required>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-row">
+                    <label for="fac-location" class="form-label">Zone / location <span class="required">*</span></label>
+                    <input type="text" id="fac-location" class="control-input" placeholder="e.g., North Wing" required maxlength="40">
+                  </div>
+
+                  <div class="form-row">
+                    <label for="fac-surface" class="form-label">Surface type <span class="required">*</span></label>
+                    <input type="text" id="fac-surface" class="control-input" placeholder="e.g., Synthetic Turf" required maxlength="40">
+                  </div>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="form-row">
+                    <label for="fac-capacity" class="form-label">Capacity</label>
+                    <input type="text" id="fac-capacity" class="control-input" placeholder="e.g., 7v7" maxlength="24">
+                  </div>
+                  <div class="form-row">
+                    <label for="fac-open" class="form-label">Opens</label>
+                    <select id="fac-open" class="control-input control-select"></select>
+                  </div>
+                  <div class="form-row">
+                    <label for="fac-close" class="form-label">Closes</label>
+                    <select id="fac-close" class="control-input control-select"></select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <span class="form-label">Amenities</span>
+                  <div class="checkbox-grid" id="fac-amenities">
+                    <label class="checkbox-pill"><input type="checkbox" value="Floodlights" checked><span>Floodlights</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Indoor AC"><span>Indoor AC</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Parking" checked><span>Parking</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Drinking Water" checked><span>Water</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Washrooms"><span>Washrooms</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Pavilion"><span>Pavilion</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Equipment"><span>Gear Rental</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="First Aid"><span>First Aid</span></label>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label for="fac-image-preset" class="form-label">Photo preset</label>
+                  <select id="fac-image-preset" class="control-input control-select">
+                    <option value="auto">Match sport automatically</option>
+                    <option value="assets/football-ground.jpg">Football Ground</option>
+                    <option value="assets/cricket-pitch.jpg">Cricket Pitch</option>
+                    <option value="assets/cricket-nets.jpg">Cricket Practice Nets</option>
+                    <option value="assets/badminton-court.jpg">Indoor Badminton Hall</option>
+                    <option value="assets/basketball-court.jpg">Outdoor Basketball Court</option>
+                    <option value="assets/tennis-court.jpg">Red Clay Tennis Court</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label for="fac-description" class="form-label">Description</label>
+                  <textarea id="fac-description" class="control-input control-textarea" rows="3" placeholder="Brief note about lighting, pitch condition, or booking rules..." maxlength="220"></textarea>
+                </div>
+
+                <p class="form-error" id="admin-form-error" role="alert" hidden></p>
+
+                <button type="submit" class="btn btn-primary btn-block" id="add-facility-submit">
+                  Add facility
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin All Reservations Pane -->
+        <div class="admin-pane" id="admin-pane-reservations" hidden>
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2>All stored reservations</h2>
+              <div class="admin-table-controls">
+                <label for="admin-booking-filter" class="sr-only">Filter reservations by status</label>
+                <select id="admin-booking-filter" class="control-input control-select control-sm">
+                  <option value="all">All statuses</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="admin-bookings-table">
+                <thead>
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Facility</th>
+                    <th>Date &amp; Time</th>
+                    <th>Booked By</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-bookings-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+            <div class="empty-state compact" id="admin-bookings-empty" hidden>
+              <p>No reservations match this filter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Greenfield Commons</strong>
+        <span>All bookings and facility listings persist locally in your browser via <code>localStorage</code>.</span>
+      </div>
+      <div class="footer-meta">
+        <span>Zero backend · GitHub Pages ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" hidden>
+    <div class="modal-dialog modal-wide">
+      <button type="button" class="modal-close" id="booking-modal-close" aria-label="Close booking dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Form State -->
+      <div class="booking-layout" id="booking-form-view">
+        <aside class="booking-aside">
+          <div class="booking-aside-media">
+            <img id="bm-image" src="assets/football-ground.jpg" alt="">
+            <span class="sport-tag on-image" id="bm-sport">Football</span>
+          </div>
+          <div class="booking-aside-body">
+            <h2 id="booking-modal-title" class="bm-title">Facility Name</h2>
+            <p class="bm-meta" id="bm-meta">Zone · Surface · Capacity</p>
+            <p class="bm-desc" id="bm-desc"></p>
+            <div class="bm-amenities" id="bm-amenities"></div>
+
+            <div class="booking-summary-box" aria-live="polite">
+              <div class="summary-row">
+                <span>Date</span>
+                <strong id="sum-date">—</strong>
+              </div>
+              <div class="summary-row">
+                <span>Time</span>
+                <strong id="sum-time">Select a slot</strong>
+              </div>
+              <div class="summary-row">
+                <span>Duration</span>
+                <strong id="sum-duration">1 hr</strong>
+              </div>
+              <div class="summary-row summary-total">
+                <span>Estimated total</span>
+                <strong id="sum-total">₹0</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <form class="booking-form-pane" id="booking-form" novalidate>
+          <div class="bm-step">
+            <div class="bm-step-head">
+              <h3>1. Choose date &amp; duration</h3>
+            </div>
+            <div class="bm-controls-row">
+              <div class="form-row flex-1">
+                <label for="bm-date" class="form-label">Booking date</label>
+                <input type="date" id="bm-date" class="control-input" required>
+              </div>
+              <div class="form-row">
+                <span class="form-label">Duration</span>
+                <div class="segmented" id="bm-duration" role="group" aria-label="Booking duration">
+                  <button type="button" class="seg-btn active" data-duration="1">1 hr</button>
+                  <button type="button" class="seg-btn" data-duration="2">2 hrs</button>
+                  <button type="button" class="seg-btn" data-duration="3">3 hrs</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bm-step">
+            <div class="bm-step-head">
+              <h3>2. Select start time</h3>
+              <div class="slot-legend" aria-hidden="true">
+                <span class="legend-item"><i class="dot dot-available"></i>Open</span>
+                <span class="legend-item"><i class="dot dot-selected"></i>Selected</span>
+                <span class="legend-item"><i class="dot dot-booked"></i>Booked</span>
+              </div>
+            </div>
+            <div class="slot-grid" id="bm-slot-grid" role="group" aria-label="Available start times">
+              <!-- Populated dynamically -->
+            </div>
+            <p class="slot-hint" id="bm-slot-hint">Pick an open start hour to lock in your reservation.</p>
+          </div>
+
+          <div class="bm-step">
+            <div class="bm-step-head">
+              <h3>3. Your details</h3>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="bm-name" class="form-label">Full name <span class="required">*</span></label>
+                <input type="text" id="bm-name" class="control-input" placeholder="e.g., Arjun Mehta" required maxlength="60">
+              </div>
+              <div class="form-row">
+                <label for="bm-contact" class="form-label">Phone or email <span class="required">*</span></label>
+                <input type="text" id="bm-contact" class="control-input" placeholder="e.g., 98765 43210" required maxlength="80">
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="bm-notes" class="form-label">Notes (optional)</label>
+              <input type="text" id="bm-notes" class="control-input" placeholder="e.g., Friendly match, need extra bibs" maxlength="120">
+            </div>
+          </div>
+
+          <p class="form-error" id="bm-error" role="alert" hidden></p>
+
+          <div class="bm-footer">
+            <button type="button" class="btn btn-secondary" id="bm-cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="bm-submit-btn">Confirm booking</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmation State -->
+      <div class="booking-success" id="booking-success-view" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>Booking confirmed</h2>
+        <p class="success-subtitle">Your slot is reserved and protected against conflicting bookings.</p>
+        <div class="success-card" id="booking-success-details"></div>
+        <div class="success-actions">
+          <button type="button" class="btn btn-secondary" id="bs-done-btn">Back to facilities</button>
+          <button type="button" class="btn btn-primary" id="bs-view-bookings-btn">View My Bookings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL (replaces native confirm()) -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-dialog modal-sm">
+      <h2 id="confirm-modal-title" class="confirm-title">Confirm action</h2>
+      <p id="confirm-modal-message" class="confirm-message"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">Keep it</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
